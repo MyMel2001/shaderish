@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shaderish CSS Demo - Full Stackable</title>
+  <link rel="stylesheet" href="shaderish.css">
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+      margin: 2rem;
+    }
+    h1, h2 {
+      font-weight: 400;
+      margin-top: 2rem;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .demo-box {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-align: center;
+      color: #fff;
+    }
+    .layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .layer > .layer {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Shaderish CSS Demo - Full Stackable</h1>
+  <p>All previous layers, plus fun shaders, using nested layers for stacking.</p>
+
+  <div class="demo-grid">
+
+    <!-- Previous FX -->
+    <div class="demo-box"><div class="layer layer--rainbow"></div>Rainbow</div>
+    <div class="demo-box"><div class="layer layer--gradient"></div>Gradient</div>
+    <div class="demo-box"><div class="layer layer--over-shadow"></div>Over Shadow</div>
+    <div class="demo-box"><div class="layer layer--under-shadow"></div>Under Shadow</div>
+    <div class="demo-box"><div class="layer layer--glow"></div>Glow</div>
+    <div class="demo-box"><div class="layer layer--glow layer--glow--red"></div>Glow Red</div>
+    <div class="demo-box"><div class="layer layer--glow layer--glow--blue"></div>Glow Blue</div>
+    <div class="demo-box"><div class="layer layer--grain"></div>Grain / Dither</div>
+    <div class="demo-box"><div class="layer layer--transparent"></div>Transparent Checker</div>
+    <div class="demo-box"><div class="layer layer--scanline"></div>Scanlines</div>
+    <div class="demo-box"><div class="layer layer--frosted"></div>Frosted Glass</div>
+    <div class="demo-box"><div class="layer layer--vignette"></div>Vignette</div>
+    <div class="demo-box"><div class="layer layer--invert"></div>Invert</div>
+    <div class="demo-box"><div class="layer layer--sepia"></div>Sepia</div>
+    <div class="demo-box"><div class="layer layer--pixelate"></div>Pixelate</div>
+    <div class="demo-box"><div class="layer layer--crt"></div>CRT Flicker</div>
+    <div class="demo-box"><div class="layer layer--emboss"></div>Emboss</div>
+    <div class="demo-box"><div class="layer layer--bevel"></div>Bevel</div>
+    <div class="demo-box"><div class="layer layer--posterize"></div>Posterize</div>
+    <div class="demo-box"><div class="layer layer--checker"></div>Checkerboard</div>
+    <div class="demo-box"><div class="layer layer--stripes"></div>Stripes</div>
+    <div class="demo-box"><div class="layer layer--outline"></div>Outline</div>
+    <div class="demo-box"><div class="layer layer--color--red"></div>Solid Red</div>
+    <div class="demo-box"><div class="layer layer--color--blue"></div>Solid Blue</div>
+    <div class="demo-box"><div class="layer layer--color--green"></div>Solid Green</div>
+    <div class="demo-box"><div class="layer layer--color--yellow"></div>Solid Yellow</div>
+    <div class="demo-box"><div class="layer layer--color--purple"></div>Solid Purple</div>
+
+    <!-- Fun FX -->
+    <div class="demo-box"><div class="layer layer--fire"></div>Fire Shader</div>
+    <div class="demo-box"><div class="layer layer--ripple"></div>Water Ripple</div>
+    <div class="demo-box"><div class="layer layer--plasma"></div>Plasma Shader</div>
+
+  </div>
+
+  <h2>Stacked Layers Example</h2>
+  <p>Combine layers via nested divs:</p>
+
+  <div class="demo-box">
+    <div class="layer layer--vignette">
+      <div class="layer layer--grain">
+        <div class="layer layer--rainbow">
+          <div class="layer layer--fire">
+            Stacked: Vignette + Grain + Rainbow + Fire
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <div class="layer layer--crt">
+      <div class="layer layer--scanline">
+        <div class="layer layer--frosted">
+          Stacked: CRT + Scanline + Frosted
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <div class="layer layer--plasma">
+      <div class="layer layer--ripple">
+        <div class="layer layer--glow layer--glow--blue">
+          Stacked: Plasma + Ripple + Glow Blue
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
